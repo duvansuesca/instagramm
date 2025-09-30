@@ -1,0 +1,186 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #fafafa;
+  color: #222;
+}
+
+/* Sidebar izquierdo */
+/* Logo en sidebar */
+.sidebar-left .logo img {
+  width: 120px;     /* tamaño del logo */
+  height: auto;     /* mantiene proporción */
+  display: block;
+  margin: 0 auto 20px auto; /* centrado con espacio abajo */
+}
+
+.sidebar-left {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 220px;
+  height: 100vh;
+  padding: 20px;
+  background: #fff;
+  border-right: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sidebar-left nav a {
+  text-decoration: none;
+  color: #333;
+  padding: 10px 0;
+  display: block;
+}
+
+/* Sidebar derecho */
+.sidebar-right {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 300px;
+  height: 100vh;
+  padding: 20px;
+  background: #fff;
+  border-left: 1px solid #ddd;
+}
+
+/* Feed central */
+.feed {
+  margin-left: 240px;
+  margin-right: 320px;
+  padding: 20px;
+  max-width: 700px;
+}
+
+/* Historias */
+.stories {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.story {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+/* Publicaciones */
+.posts {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.post {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.post-header {
+  padding: 10px;
+  font-weight: bold;
+  border-bottom: 1px solid #eee;
+}
+
+.post-img img {
+  width: 100%;
+  display: block;
+}
+
+.post-footer {
+  padding: 10px;
+  font-size: 14px;
+}
+
+/* Responsividad */
+@media (max-width: 1024px) {
+  .sidebar-right {
+    display: none;
+  }
+  .feed {
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar-left {
+    width: 60px;
+    padding: 10px;
+  }
+  .feed {
+    margin-left: 80px;
+  }
+}
+/* Responsive: en pantallas pequeñas, el menú pasa abajo */
+@media (max-width: 768px) {
+  .sidebar-left {
+    position: fixed;
+    bottom: 0;
+    top: auto;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid #222;
+    border-right: none;
+    padding: 0;
+    background: #000;
+    z-index: 1000;
+  }
+
+  /* Logo desaparece en móvil */
+  .sidebar-left .logo {
+    display: none;
+  }
+
+  /* El menú se pone en fila */
+  .sidebar-left .menu {
+    flex-direction: row;
+    gap: 0;
+    width: 100%;
+    justify-content: space-around;
+  }
+
+  .sidebar-left .menu a {
+    flex: 1;
+    justify-content: center;
+    padding: 10px 0;
+    font-size: 14px;
+  }
+
+  /* Ocultar el texto, dejar solo íconos */
+  .sidebar-left .menu a span {
+    display: none;
+  }
+
+  /* Ajuste del feed para que no quede debajo */
+  .feed {
+    margin-left: 0;
+    margin-right: 0;
+    padding-bottom: 80px; /* espacio para la barra inferior */
+  }
+
+  /* Sidebar derecho se oculta en móvil */
+  .sidebar-right {
+    display: none;
+  }
+}
